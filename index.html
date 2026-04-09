@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ancient Coin Divination</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="ui-overlay">
+        <h1 id="status-title">Fortune Telling</h1>
+        <div id="status-desc">Initializing...</div>
+    </div>
+
+    <video class="input_video" autoplay playsinline muted></video>
+
+    <div id="divination-table">
+        <div class="coin-slot">
+            <div class="coin" id="c1">
+                <div class="side heads"></div>
+                <div class="side tails"></div>
+            </div>
+        </div>
+        <div class="coin-slot">
+            <div class="coin" id="c2">
+                <div class="side heads"></div>
+                <div class="side tails"></div>
+            </div>
+        </div>
+        <div class="coin-slot">
+            <div class="coin" id="c3">
+                <div class="side heads"></div>
+                <div class="side tails"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reading-panel">
+        <div class="panel-title">I Ching Reading</div>
+        <div id="throw-progress">Throws: 0 / 6</div>
+
+        <div id="throw-history"></div>
+
+        <div id="hexagram-result" class="hidden">
+            <div class="result-block">
+                <div class="result-label">Primary Hexagram</div>
+                <div id="primary-hexagram-title" class="hexagram-title"></div>
+                <div id="primary-trigrams" class="subtext"></div>
+                <div id="primary-lines" class="hexagram-lines"></div>
+                <div id="primary-text" class="reading-text"></div>
+            </div>
+
+            <div class="result-block">
+                <div class="result-label">Changing Hexagram</div>
+                <div id="changed-hexagram-title" class="hexagram-title"></div>
+                <div id="changed-trigrams" class="subtext"></div>
+                <div id="changed-lines" class="hexagram-lines"></div>
+                <div id="changed-text" class="reading-text"></div>
+            </div>
+
+            <div class="result-block">
+                <div class="result-label">Moving Lines</div>
+                <div id="moving-lines-text" class="reading-text"></div>
+            </div>
+
+            <div class="result-block">
+                <div class="result-label">Reading</div>
+                <div id="final-reading" class="reading-text"></div>
+            </div>
+        </div>
+
+        <button id="reset-btn" type="button">Start Over</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
